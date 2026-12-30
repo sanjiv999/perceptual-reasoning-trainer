@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#F8F8F6" id="theme-color-meta" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+    <meta name="apple-mobile-web-app-title" content="PALM Trainer" />
+    <meta
+      name="description"
+      content="Mobile-first offline Perceptual and Adaptive Learning trainer for visual data literacy, multi-representation fluency, causal graph auditing, rapid Bayesian updating, and clinical study bias."
+    />
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="apple-touch-icon" href="./apple-touch-icon.png" />
+    <title>PALM · Perceptual Reasoning Trainer</title>
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('palm_theme');
+          var theme = saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+          document.documentElement.dataset.theme = theme;
+          var meta = document.getElementById('theme-color-meta');
+          if (meta) {
+            meta.content = theme === 'amber' ? '#120D08' : theme === 'dark' ? '#121212' : '#F8F8F6';
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>
